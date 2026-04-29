@@ -54,15 +54,17 @@ export function MockExamPage() {
   const [deadline, setDeadline] = useState<number | null>(null);
   const [answers, setAnswers] = useState<(number | null)[]>(() => questions.map(() => null));
   const [submitted, setSubmitted] = useState(false);
+  const [, setTick] = useState(0);
 
   useEffect(() => {
     if (!started || submitted || !deadline) return;
     const t = window.setInterval(() => {
+      setTick((x) => x + 1);
       if (Date.now() >= deadline) {
         setSubmitted(true);
         window.clearInterval(t);
       }
-    }, 500);
+    }, 1000);
     return () => window.clearInterval(t);
   }, [started, submitted, deadline]);
 
